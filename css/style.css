@@ -1014,6 +1014,18 @@ body.is-locked {
   display: none;
 }
 
+/* an emptied or missing date stays tappable while it is being edited */
+.masonry-date[contenteditable="true"],
+body.is-editing .masonry-date:empty {
+  display: block;
+  min-height: 11px;
+}
+
+body.is-editing .masonry-date:empty:not([contenteditable="true"])::after {
+  content: "년 · 월";
+  color: var(--line);
+}
+
 .masonry-cell:hover .masonry-date {
   color: var(--iris);
 }
