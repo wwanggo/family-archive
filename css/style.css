@@ -959,11 +959,18 @@ body.is-locked {
   }
 }
 
-.masonry-item {
+.masonry-cell {
   break-inside: avoid;
   display: block;
   width: 100%;
   margin: 0 0 clamp(8px, 1.4vw, 18px);
+}
+
+.masonry-item {
+  break-inside: avoid;
+  display: block;
+  width: 100%;
+  margin: 0;
   padding: 0;
   border: 0;
   background: var(--card);
@@ -1007,10 +1014,9 @@ body.is-locked {
   display: none;
 }
 
-.masonry-item:hover .masonry-date {
+.masonry-cell:hover .masonry-date {
   color: var(--iris);
 }
-
 .masonry-caption {
   display: block;
   padding: 0;
@@ -2336,6 +2342,11 @@ body.menu-open .menu-btn {
 @media (max-width: 640px) {
   .masonry-caption {
     font-size: 10.5px;
+  }
+
+  .masonry-date {
+    font-size: 9px;
+    letter-spacing: 0.24em;
   }
 
   .album-thumb {

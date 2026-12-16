@@ -246,29 +246,30 @@
         var photoPath = path(["albums", index, "photos", pos]);
         var photoDate = p.date || "";
         return (
+          '<div class="masonry-cell" data-pos="' + pos + '">' +
           '<button class="masonry-item" type="button" data-pos="' + pos + '" data-album="' + index +
           '" data-photo="' + pos + '" aria-label="' + esc(p.cap) +
           (photoDate ? " · " + esc(photoDate) : "") + ' 크게 보기">' +
           '<img src="' + esc(p.src) + '" alt="' + esc(p.cap) + '" width="' + p.w + '" height="' + p.h +
           '" loading="lazy" decoding="async" />' +
+          "</button>" +
           '<span class="masonry-foot">' +
           '<span class="masonry-date" data-path="' + photoPath + '.date">' + esc(photoDate) + "</span>" +
           '<span class="masonry-caption' + styleClass({ size: p.size || "M", align: "left" }) +
           '" data-path="' + photoPath + '.cap' +
           '" data-style-group="' + photoPath + '">' + esc(p.cap) + "</span>" +
           "</span>" +
-          "</button>"
+          "</div>"
         );
       })
       .join("");
 
     currentPhotos = album.photos;
 
-    Array.prototype.forEach.call(masonryGrid.querySelectorAll(".masonry-item"), function (el) {
-      el.addEventListener("click", function (event) {
+    Array.prototype.forEach.call(masonryGrid.querySelectorAll(".masonry-cell"), function (cell) {
+      cell.addEventListener("click", function () {
         if (document.body.classList.contains("is-editing")) return;
-        if (event.target.closest(".masonry-caption") && document.body.classList.contains("is-editing")) return;
-        openLightbox(parseInt(el.getAttribute("data-pos"), 10));
+        openLightbox(parseInt(cell.getAttribute("data-pos"), 10));
       });
     });
   }
