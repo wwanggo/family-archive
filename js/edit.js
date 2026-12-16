@@ -89,10 +89,11 @@
     '<button type="button" data-align="right" aria-label="오른쪽">→</button>' +
     "</div>" +
     '<button type="button" class="edit-btn" id="editPhoto">사진 바꾸기</button>' +
-    '<button type="button" class="edit-btn" id="editAdd">사진 추가</button>' +
+    '<button type="button" class="edit-btn edit-btn--add" id="editAdd">+ 사진 추가</button>' +
     '<button type="button" class="edit-btn" id="editReset">처음으로</button>' +
     '<button type="button" class="edit-btn" id="editExport">JSON 내보내기</button>' +
     "</div>" +
+    '<p class="edit-notice" id="editNotice" hidden></p>' +
     '<button type="button" class="edit-btn edit-btn--primary edit-dock-done" id="editDone">완료</button>';
   document.body.appendChild(dock);
 
@@ -106,6 +107,14 @@
   var alignGroup = document.getElementById("editAlign");
   var photoBtn = document.getElementById("editPhoto");
   var addBtn = document.getElementById("editAdd");
+  var noticeEl = document.getElementById("editNotice");
+
+  // a local draft made against an older published version can hide newer text
+  if (noticeEl && C.savedIsStale()) {
+    noticeEl.textContent =
+      "이 브라우저에 예전 수정본이 남아 있어 게시된 최신 내용이 가려져 있을 수 있어요. 게시본을 보려면 [처음으로]를 누르세요.";
+    noticeEl.hidden = false;
+  }
 
   /* ---------- edit mode switch ---------- */
 
@@ -118,10 +127,12 @@
     if (editing) {
       label.textContent = "편집할 곳을 눌러 주세요";
       toast("편집 모드 — 글자를 눌러 고치고, 아래에서 크기·정렬을 바꿔 보세요.");
+      if (noticeEl && C.savedIsStale()) noticeEl.hidden = false;
     } else {
       select(null);
       persist();
     }
+    syncMasonryAdd();
   }
 
   function select(el) {
@@ -179,8 +190,42 @@
     photoBtn.disabled = !hasPhoto;
     photoBtn.textContent = el && el.id === "heroPortrait" ? "히어로 사진 바꾸기" : "사진 바꾸기";
 
-    var albumIndex = el ? el.getAttribute("data-album") : null;
-    addBtn.disabled = albumIndex === null || albumIndex === undefined;
+    var albumIndex = albumIndexOf(selected);
+    addBtn.disabled = albumIndex === null;
+    addBtn.title = albumIndex === null
+      ? "앨범을 연 뒤 사진을 추가할 수 있어요"
+      : "이 앨범 끝에 사진을 추가합니다";
+  }
+
+  /* Which album is the person working in: the one they selected, or the
+     detail view that is open. */
+  function albumIndexOf(el) {
+    if (el) {
+      var own = parseInt(el.getAttribute("data-album"), 10);
+      if (!isNaN(own)) return own;
+    }
+    var album = window.FamilyArchive && window.FamilyArchive.openedAlbum
+      ? window.FamilyArchive.openedAlbum()
+      : null;
+    if (!album) return null;
+    var albums = C.get().albums;
+    for (var i = 0; i < albums.length; i++) {
+      if (albums[i].id === album.id) return i;
+    }
+    return null;
+  }
+
+  /* A photo added today should read like the album it joins: the month of
+     its newest dated photo, or this month when the album has none yet. */
+  function defaultPhotoDate(albumIndex) {
+    var album = C.get().albums[albumIndex];
+    if (album && album.photos) {
+      for (var i = album.photos.length - 1; i >= 0; i--) {
+        if (album.photos[i].date) return album.photos[i].date;
+      }
+    }
+    var now = new Date();
+    return now.getFullYear() + " · " + ("0" + (now.getMonth() + 1)).slice(-2);
   }
 
   function applyStyleClass(el, style) {
@@ -375,12 +420,54 @@
   });
 
   addBtn.addEventListener("click", function () {
-    if (!selected) return;
-    var album = parseInt(selected.getAttribute("data-album"), 10);
-    if (isNaN(album)) return;
-    photoTarget = { album: album, add: true };
+    openAddPicker(albumIndexOf(selected));
+  });
+
+  function openAddPicker(albumIndex) {
+    if (albumIndex === null || albumIndex === undefined || isNaN(albumIndex)) return;
+    photoTarget = { album: albumIndex, add: true };
     fileInput.value = "";
     fileInput.click();
+  }
+
+  /* In edit mode the album view ends with a visible "+ 사진 추가" tile, so the
+     way to add a photo is on the page itself, not only in the dock. */
+  var addTile = document.createElement("button");
+  addTile.type = "button";
+  addTile.className = "masonry-add";
+  addTile.id = "masonryAdd";
+  addTile.innerHTML =
+    '<span class="masonry-add-plus" aria-hidden="true">+</span><span>사진 추가</span>';
+  addTile.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    openAddPicker(albumIndexOf(null));
+  });
+
+  function syncMasonryAdd() {
+    var grid = document.getElementById("masonryGrid");
+    if (!grid) return;
+    var onDetail =
+      window.FamilyArchive && window.FamilyArchive.currentView
+        ? window.FamilyArchive.currentView() === "detail"
+        : false;
+    var placed = document.getElementById("masonryAdd");
+    if (editing && onDetail) {
+      if (!placed || !placed.isConnected) grid.appendChild(addTile);
+    } else if (placed && placed.isConnected) {
+      placed.parentNode.removeChild(placed);
+    }
+  }
+
+  var gridHost = document.getElementById("masonryGrid");
+  if (gridHost && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (editing) syncMasonryAdd();
+    }).observe(gridHost, { childList: true });
+  }
+
+  window.addEventListener("hashchange", function () {
+    syncMasonryAdd();
   });
 
   fileInput.addEventListener("change", function () {
@@ -397,9 +484,16 @@
         toast("히어로 사진을 바꿨습니다 (이 브라우저에만 저장).");
       } else if (photoTarget.add) {
         var album = content.albums[photoTarget.album];
-        album.photos.push({ src: dataUrl, cap: "새 사진", w: w, h: h, size: "M" });
+        album.photos.push({
+          src: dataUrl,
+          cap: "새 사진",
+          w: w,
+          h: h,
+          date: defaultPhotoDate(photoTarget.album),
+          size: "M"
+        });
         if (!album.cover) album.cover = dataUrl;
-        toast("사진을 추가했습니다. 캡션을 눌러 문장을 넣어 보세요.");
+        toast("사진을 추가했습니다. 날짜와 캡션을 눌러 고칠 수 있어요.");
         window.FA.grid();
         if (window.FamilyArchive.currentView() === "detail") {
           window.FA.go("album/" + album.id);
@@ -429,6 +523,8 @@
     C.reset();
     select(null);
     window.FA.render();
+    syncMasonryAdd();
+    if (noticeEl) noticeEl.hidden = true;
     toast("처음 상태로 되돌렸습니다.");
   });
 
@@ -534,4 +630,7 @@
     editBtn.classList.add("has-saved");
     editBtn.title = "이 브라우저에 저장된 수정본이 있습니다";
   }
+
+  syncControls(null);
+  syncMasonryAdd();
 })();

@@ -48,10 +48,10 @@
         size: "M",
         align: "left",
         photos: [
-          { src: "img/albums/sea-horizon/p01.jpg", cap: "손을 놓지 않은 채로, 해가 지는 쪽", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/sea-horizon/p02.jpg", cap: "절벽 끝에서 오래 서 있던 아이", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/sea-horizon/p03.jpg", cap: "사진을 찍는 사람도 사진이 된다", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/sea-horizon/p04.jpg", cap: "평상에 마주 앉아, 아무 말 없이", w: 788, h: 1400, size: "M" }
+          { src: "img/albums/sea-horizon/p01.jpg", cap: "손을 놓지 않은 채로, 해가 지는 쪽", w: 1050, h: 1400, date: "2026 · 08", size: "M" },
+          { src: "img/albums/sea-horizon/p02.jpg", cap: "절벽 끝에서 오래 서 있던 아이", w: 1050, h: 1400, date: "2026 · 08", size: "M" },
+          { src: "img/albums/sea-horizon/p03.jpg", cap: "사진을 찍는 사람도 사진이 된다", w: 1050, h: 1400, date: "2026 · 08", size: "M" },
+          { src: "img/albums/sea-horizon/p04.jpg", cap: "평상에 마주 앉아, 아무 말 없이", w: 788, h: 1400, date: "2026 · 08", size: "M" }
         ]
       },
       {
@@ -66,9 +66,9 @@
         size: "M",
         align: "left",
         photos: [
-          { src: "img/albums/water-sun/p01.jpg", cap: "물 밖으로 나오기 싫은 얼굴", w: 1400, h: 1050, size: "M" },
-          { src: "img/albums/water-sun/p02.jpg", cap: "흐린 날에도 물은 파랬다", w: 1400, h: 1050, size: "M" },
-          { src: "img/albums/water-sun/p03.jpg", cap: "모래성은 다음 파도까지", w: 1400, h: 1050, size: "M" }
+          { src: "img/albums/water-sun/p01.jpg", cap: "물 밖으로 나오기 싫은 얼굴", w: 1400, h: 1050, date: "2026 · 07", size: "M" },
+          { src: "img/albums/water-sun/p02.jpg", cap: "흐린 날에도 물은 파랬다", w: 1400, h: 1050, date: "2026 · 07", size: "M" },
+          { src: "img/albums/water-sun/p03.jpg", cap: "모래성은 다음 파도까지", w: 1400, h: 1050, date: "2026 · 07", size: "M" }
         ]
       },
       {
@@ -83,10 +83,10 @@
         size: "M",
         align: "left",
         photos: [
-          { src: "img/albums/blue-rooms/p01.jpg", cap: "고래상어가 지나갈 때까지", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/blue-rooms/p02.jpg", cap: "천장까지 바다인 복도", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/blue-rooms/p03.jpg", cap: "공원의 불빛 아래에서 읽는 책", w: 788, h: 1400, size: "M" },
-          { src: "img/albums/blue-rooms/p04.jpg", cap: "바다가 걸린 방, 소리만 남기고", w: 1195, h: 692, size: "M" }
+          { src: "img/albums/blue-rooms/p01.jpg", cap: "고래상어가 지나갈 때까지", w: 1050, h: 1400, date: "2026 · 06", size: "M" },
+          { src: "img/albums/blue-rooms/p02.jpg", cap: "천장까지 바다인 복도", w: 1050, h: 1400, date: "2026 · 06", size: "M" },
+          { src: "img/albums/blue-rooms/p03.jpg", cap: "공원의 불빛 아래에서 읽는 책", w: 788, h: 1400, date: "2026 · 06", size: "M" },
+          { src: "img/albums/blue-rooms/p04.jpg", cap: "바다가 걸린 방, 소리만 남기고", w: 1195, h: 692, date: "2026 · 06", size: "M" }
         ]
       },
       {
@@ -101,10 +101,10 @@
         size: "M",
         align: "left",
         photos: [
-          { src: "img/albums/table-bowls/p01.jpg", cap: "한 그릇 앞에서 말수가 줄어든다", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/table-bowls/p02.jpg", cap: "김이 오르는 동안이 제일 좋다", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/table-bowls/p03.jpg", cap: "초록을 한 번 더", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/table-bowls/p04.jpg", cap: "여행지에서 산 것들의 자리", w: 1050, h: 1400, size: "M" }
+          { src: "img/albums/table-bowls/p01.jpg", cap: "한 그릇 앞에서 말수가 줄어든다", w: 1050, h: 1400, date: "2026 · 10", size: "M" },
+          { src: "img/albums/table-bowls/p02.jpg", cap: "김이 오르는 동안이 제일 좋다", w: 1050, h: 1400, date: "2026 · 10", size: "M" },
+          { src: "img/albums/table-bowls/p03.jpg", cap: "초록을 한 번 더", w: 1050, h: 1400, date: "2026 · 10", size: "M" },
+          { src: "img/albums/table-bowls/p04.jpg", cap: "여행지에서 산 것들의 자리", w: 1050, h: 1400, date: "2026 · 10", size: "M" }
         ]
       },
       {
@@ -119,11 +119,11 @@
         size: "M",
         align: "left",
         photos: [
-          { src: "img/albums/street-gallery/p01.jpg", cap: "낮은 담장, 높은 하늘", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/street-gallery/p02.jpg", cap: "가게 앞에서 잠깐 멈춘 손", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/street-gallery/p03.jpg", cap: "붉은 협곡을 손잡고 건너는 법", w: 1050, h: 1400, size: "M" },
-          { src: "img/albums/street-gallery/p04.jpg", cap: "마음에 든 것을 찍어 두는 사람", w: 788, h: 1400, size: "M" },
-          { src: "img/albums/street-gallery/p05.jpg", cap: "내리막에서만 보이는 표정", w: 788, h: 1400, size: "M" }
+          { src: "img/albums/street-gallery/p01.jpg", cap: "낮은 담장, 높은 하늘", w: 1050, h: 1400, date: "2026 · 09", size: "M" },
+          { src: "img/albums/street-gallery/p02.jpg", cap: "가게 앞에서 잠깐 멈춘 손", w: 1050, h: 1400, date: "2026 · 09", size: "M" },
+          { src: "img/albums/street-gallery/p03.jpg", cap: "붉은 협곡을 손잡고 건너는 법", w: 1050, h: 1400, date: "2026 · 09", size: "M" },
+          { src: "img/albums/street-gallery/p04.jpg", cap: "마음에 든 것을 찍어 두는 사람", w: 788, h: 1400, date: "2026 · 09", size: "M" },
+          { src: "img/albums/street-gallery/p05.jpg", cap: "내리막에서만 보이는 표정", w: 788, h: 1400, date: "2026 · 09", size: "M" }
         ]
       }
     ],
@@ -170,6 +170,10 @@
 
   var KEY = "fa.content.v1";
 
+  /* The published revision. Saves carry it, so the page can tell a local
+     draft made against an older published version from a current one. */
+  var REV = "2026-12-16b";
+
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
   }
@@ -199,6 +203,7 @@
 
   var current = clone(DEFAULT_CONTENT);
   var saved = null;
+  var savedRev = null;
 
   try {
     saved = window.localStorage.getItem(KEY);
@@ -208,10 +213,41 @@
 
   if (saved) {
     try {
-      current = merge(DEFAULT_CONTENT, JSON.parse(saved));
+      var parsed = JSON.parse(saved);
+      var draft = parsed;
+      if (parsed && parsed.data && parsed.data.site) {
+        savedRev = parsed.rev || null;
+        draft = parsed.data;
+      }
+      current = merge(DEFAULT_CONTENT, draft);
     } catch (e) {
       current = clone(DEFAULT_CONTENT);
+      savedRev = null;
     }
+    backfillPhotoDates(current);
+  }
+
+  /* Photos saved before photo dates existed have no `date`. Fill them from
+     the published album (same photo id, then same position) without ever
+     overwriting a date the person already set. */
+  function backfillPhotoDates(content) {
+    if (!content || !content.albums) return;
+    content.albums.forEach(function (album) {
+      var published = null;
+      DEFAULT_CONTENT.albums.forEach(function (item) {
+        if (item.id === album.id) published = item;
+      });
+      if (!published || !album.photos) return;
+      album.photos.forEach(function (photo, index) {
+        if (photo.date) return;
+        var match = null;
+        published.photos.forEach(function (item) {
+          if (item.src === photo.src) match = item;
+        });
+        if (!match) match = published.photos[index];
+        if (match && match.date) photo.date = match.date;
+      });
+    });
   }
 
   function get() {
@@ -221,7 +257,8 @@
   function save(next) {
     if (next) current = next;
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(current));
+      window.localStorage.setItem(KEY, JSON.stringify({ rev: REV, data: current }));
+      savedRev = REV;
       return true;
     } catch (e) {
       return false;
@@ -233,6 +270,7 @@
       window.localStorage.removeItem(KEY);
     } catch (e) {}
     current = clone(DEFAULT_CONTENT);
+    savedRev = null;
   }
 
   function hasSaved() {
@@ -254,6 +292,10 @@
     reset: reset,
     hasSaved: hasSaved,
     exportJSON: exportJSON,
-    key: KEY
+    key: KEY,
+    revision: REV,
+    savedIsStale: function () {
+      return hasSaved() && savedRev !== REV;
+    }
   };
 })();

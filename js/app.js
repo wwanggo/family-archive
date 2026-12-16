@@ -61,7 +61,8 @@
 
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
-  var lbCaption = document.getElementById("lbCaption");
+  var lbDate = document.getElementById("lbDate");
+  var lbText = document.getElementById("lbText");
 
   var currentFilter = "ALL";
   var currentPhotos = [];
@@ -242,14 +243,20 @@
 
     masonryGrid.innerHTML = album.photos
       .map(function (p, pos) {
+        var photoPath = path(["albums", index, "photos", pos]);
+        var photoDate = p.date || "";
         return (
           '<button class="masonry-item" type="button" data-pos="' + pos + '" data-album="' + index +
-          '" data-photo="' + pos + '" aria-label="' + esc(p.cap) + ' 크게 보기">' +
+          '" data-photo="' + pos + '" aria-label="' + esc(p.cap) +
+          (photoDate ? " · " + esc(photoDate) : "") + ' 크게 보기">' +
           '<img src="' + esc(p.src) + '" alt="' + esc(p.cap) + '" width="' + p.w + '" height="' + p.h +
           '" loading="lazy" decoding="async" />' +
+          '<span class="masonry-foot">' +
+          '<span class="masonry-date" data-path="' + photoPath + '.date">' + esc(photoDate) + "</span>" +
           '<span class="masonry-caption' + styleClass({ size: p.size || "M", align: "left" }) +
-          '" data-path="' + path(["albums", index, "photos", pos, "cap"]) +
-          '" data-style-group="' + path(["albums", index, "photos", pos]) + '">' + esc(p.cap) + "</span>" +
+          '" data-path="' + photoPath + '.cap' +
+          '" data-style-group="' + photoPath + '">' + esc(p.cap) + "</span>" +
+          "</span>" +
           "</button>"
         );
       })
@@ -413,7 +420,7 @@
     var p = currentPhotos[lbIndex];
     lbImg.src = p.src;
     lbImg.alt = p.cap;
-    lbCaption.textContent = p.cap + "  ·  " + (lbIndex + 1) + " / " + currentPhotos.length;
+    showLightboxCaption(p);
     lightbox.classList.add("is-open");
     document.body.style.overflow = "hidden";
     document.getElementById("lbClose").focus();
@@ -431,7 +438,17 @@
     var p = currentPhotos[lbIndex];
     lbImg.src = p.src;
     lbImg.alt = p.cap;
-    lbCaption.textContent = p.cap + "  ·  " + (lbIndex + 1) + " / " + currentPhotos.length;
+    showLightboxCaption(p);
+  }
+
+  function showLightboxCaption(photo) {
+    if (lbDate) {
+      lbDate.textContent = photo.date || "";
+      lbDate.hidden = !photo.date;
+    }
+    if (lbText) {
+      lbText.textContent = photo.cap + "  ·  " + (lbIndex + 1) + " / " + currentPhotos.length;
+    }
   }
 
   document.getElementById("lbClose").addEventListener("click", closeLightbox);
