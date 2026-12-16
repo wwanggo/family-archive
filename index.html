@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Our Family Archive · Life, Travel, Days</title>
 <meta name="description" content="우리 가족의 계절과 하루를 사진과 짧은 메모로 남기는 작은 아카이브." />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#999D9E" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Our Family Archive" />
 <meta property="og:description" content="Life · Travel · Days — a small family archive." />
@@ -16,197 +16,264 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="img/hero-portrait.jpg" />
+<link rel="stylesheet" href="css/style.css?v=9" />
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-<div class="ticker" id="ticker">
-  <span class="ticker-text">OUR FAMILY ARCHIVE · SEOUL</span>
-  <button class="ticker-close" id="tickerClose" type="button" aria-label="공지 닫기">×</button>
-</div>
+<header class="topbar" id="topbar">
+  <a class="brand" id="logoHome" href="#/albums" aria-label="Our Family Archive 홈으로">
+    <span class="brand-copy" data-path="site.brand">© Family Archive</span>
+    <span class="brand-dot" aria-hidden="true"></span>
+  </a>
 
-<header class="site-header">
-  <button class="logo-btn" id="logoHome" type="button" aria-label="Our Family Archive 홈으로">
-    <span class="logo-wordmark">
-      <span class="logo-main">our family</span>
-      <span class="logo-sub">LIFE · TRAVEL · DAYS</span>
-    </span>
-  </button>
-
-  <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
-    <button class="nav-btn is-active" type="button" data-view="albums">Albums</button>
+  <nav class="topnav" id="topnav" aria-label="주요 메뉴">
+    <button class="nav-btn is-active" type="button" data-view="albums" aria-current="page">Albums</button>
     <button class="nav-btn" type="button" data-view="notes">Notes</button>
     <button class="nav-btn" type="button" data-view="play">Play</button>
     <button class="nav-btn" type="button" data-view="about">About</button>
   </nav>
+
+  <div class="topbar-actions">
+    <button class="edit-toggle" id="editBtn" type="button" aria-pressed="false">
+      <span class="edit-toggle-dot" aria-hidden="true"></span>
+      <span>Edit</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴">
+      <span class="menu-btn-label">Menu</span>
+      <span class="menu-btn-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-menu-inner" aria-label="모바일 메뉴">
+    <button class="mobile-link is-active" type="button" data-view="albums"><span class="mobile-index">01</span>Albums</button>
+    <button class="mobile-link" type="button" data-view="notes"><span class="mobile-index">02</span>Notes</button>
+    <button class="mobile-link" type="button" data-view="play"><span class="mobile-index">03</span>Play</button>
+    <button class="mobile-link" type="button" data-view="about"><span class="mobile-index">04</span>About</button>
+    <button class="mobile-link mobile-link--edit" type="button" id="menuEdit"><span class="mobile-index">05</span>Edit</button>
+  </nav>
+  <p class="mobile-menu-foot">Life · Travel · Days<br />Seoul, Korea</p>
+</div>
 
 <main class="site-main" id="main">
 
-  <!-- ============ ALBUMS ============ -->
-  <section class="view is-open" id="view-albums" aria-labelledby="albumsTitle">
-    <div class="view-head">
-      <div>
-        <p class="kicker">Albums · 01</p>
-        <h1 class="view-title" id="albumsTitle">Albums</h1>
+  <!-- ============ ALBUMS · hero + list ============ -->
+  <section class="view view-albums is-open" id="view-albums" aria-labelledby="albumsTitle">
+    <div class="hero" id="hero" data-style-group="site.hero">
+      <h1 class="sr-only">Our Family Archive — 사진과 메모로 남기는 가족의 기록</h1>
+
+      <p class="hero-topline">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-path="site.topline">Family archive · since 2026</span>
+      </p>
+
+      <figure class="hero-portrait" id="heroPortrait">
+        <img src="img/hero-portrait.jpg" alt="가족 인사진 자리 — 편집 모드에서 사진을 바꿀 수 있습니다"
+             width="1120" height="1400" fetchpriority="high" decoding="async" />
+      </figure>
+
+      <div class="hero-corner hero-corner--left">
+        <span class="locate-pill">
+          <svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <g class="globe-spin">
+              <ellipse cx="12" cy="12" rx="4.2" ry="9.2" fill="none" stroke="currentColor" stroke-width="1.1" />
+              <path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.1" />
+              <path d="M5.2 6.6h13.6M5.2 17.4h13.6" fill="none" stroke="currentColor" stroke-width="1.1" />
+            </g>
+          </svg>
+          <span data-path="site.locate">Located in Seoul</span>
+        </span>
       </div>
-      <p class="view-lede">계절마다 남긴 장면들.<br />사진을 누르면 크게 볼 수 있습니다.</p>
+
+      <div class="hero-corner hero-corner--right">
+        <p class="hero-tagline" data-path="site.tagline">Family · Travel · Everyday</p>
+        <button class="magnetic magnetic--arrow" id="heroScroll" type="button" data-magnetic aria-label="앨범 목록으로 내려가기">
+          <span aria-hidden="true">↘</span>
+        </button>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span class="marquee-item">Our Family Archive —&nbsp;</span>
+        </div>
+      </div>
     </div>
 
-    <div class="filters" id="albumFilters" role="group" aria-label="앨범 분류"></div>
+    <div class="section shell" id="albumsSection">
+      <div class="section-head">
+        <p class="eyebrow">01 — Selected albums</p>
+        <h2 class="section-title" id="albumsTitle" data-path="site.albumsTitle">Albums</h2>
+        <p class="section-lede" data-path="site.albumsLede">다섯 개의 방. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
 
-    <div class="album-grid" id="albumGrid"></div>
-    <p class="empty-note" id="albumEmpty" hidden>아직 이 분류에 앨범이 없습니다.</p>
+      <div class="filters" id="albumFilters" role="group" aria-label="앨범 분류"></div>
+
+      <div class="album-grid" id="albumGrid"></div>
+      <p class="empty-note" id="albumEmpty" hidden>아직 이 분류에 앨범이 없습니다.</p>
+    </div>
   </section>
 
   <!-- ============ ALBUM DETAIL ============ -->
-  <section class="view" id="view-detail" aria-labelledby="detailTitle">
-    <div class="detail-topbar">
-      <button class="back-btn" id="backBtn" type="button">← Back to albums</button>
-      <span class="detail-tag" id="detailTag"></span>
+  <section class="view view-detail" id="view-detail" aria-labelledby="detailTitle">
+    <div class="shell">
+      <div class="detail-topbar">
+        <button class="back-btn" id="backBtn" type="button">
+          <span class="back-arrow" aria-hidden="true">←</span> Back to albums
+        </button>
+        <span class="detail-tag" id="detailTag"></span>
+      </div>
+      <div class="detail-header">
+        <h1 class="detail-title" id="detailTitle"></h1>
+        <p class="detail-note" id="detailNote"></p>
+      </div>
+      <div class="masonry" id="masonryGrid"></div>
     </div>
-    <div class="detail-header">
-      <h1 class="detail-title" id="detailTitle"></h1>
-      <p class="detail-note" id="detailNote"></p>
-    </div>
-    <div class="masonry" id="masonryGrid"></div>
   </section>
 
   <!-- ============ NOTES ============ -->
-  <section class="view" id="view-notes" aria-labelledby="notesTitle">
-    <div class="view-head">
-      <div>
-        <p class="kicker">Notes · 02</p>
-        <h1 class="view-title" id="notesTitle">Notes</h1>
+  <section class="view view-notes" id="view-notes" aria-labelledby="notesTitle">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">02 — Notes</p>
+        <h1 class="section-title" id="notesTitle" data-path="site.notesTitle">Notes</h1>
+        <p class="section-lede" data-path="site.notesLede">사진에 담지 못한 문장들.</p>
       </div>
-      <p class="view-lede">짧게 남겨 둔 하루들.<br />사진 한 장에 담지 못한 말들.</p>
+      <ol class="notes-list" id="notesList"></ol>
     </div>
-    <ol class="notes-list" id="notesList"></ol>
   </section>
 
   <!-- ============ PLAY ============ -->
-  <section class="view" id="view-play" aria-labelledby="playTitle">
-    <div class="view-head">
-      <div>
-        <p class="kicker">Play · 03</p>
-        <h1 class="view-title" id="playTitle">Play</h1>
+  <section class="view view-play" id="view-play" aria-labelledby="playTitle">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">03 — Play</p>
+        <h1 class="section-title" id="playTitle" data-path="site.playTitle">Play</h1>
+        <p class="section-lede" data-path="site.playLede">가족이 같이 하려고 만든 작은 게임 둘. 폰에서는 손가락으로, PC에서는 키보드로.</p>
       </div>
-      <p class="view-lede">가족이 같이 하려고 만든 작은 게임 둘.<br />폰에서는 손가락으로, PC에서는 키보드로.</p>
-    </div>
 
-    <div class="play-switch" role="tablist" aria-label="게임 선택">
-      <button class="play-tab is-active" type="button" role="tab" aria-selected="true"
-              data-game="breakout" id="tabBreakout" aria-controls="gameBreakout">
-        <span class="play-tab-num">01</span><span>Brick Breaker</span>
-      </button>
-      <button class="play-tab" type="button" role="tab" aria-selected="false"
-              data-game="run" id="tabRun" aria-controls="gameRun">
-        <span class="play-tab-num">02</span><span>Picnic Run</span>
-      </button>
-    </div>
+      <div class="play-switch" role="tablist" aria-label="게임 선택">
+        <button class="play-tab is-active" type="button" role="tab" aria-selected="true"
+                data-game="breakout" id="tabBreakout" aria-controls="gameBreakout">
+          <span class="play-tab-num">01</span><span>Brick Breaker</span>
+        </button>
+        <button class="play-tab" type="button" role="tab" aria-selected="false"
+                data-game="run" id="tabRun" aria-controls="gameRun">
+          <span class="play-tab-num">02</span><span>Picnic Run</span>
+        </button>
+      </div>
 
-    <!-- Game 01 · Brick Breaker -->
-    <section class="game-view is-open" id="gameBreakout" role="tabpanel" aria-labelledby="tabBreakout">
-      <div class="game-head">
-        <div>
-          <p class="kicker">Play · No. 01</p>
+      <!-- Game 01 · Brick Breaker -->
+      <section class="game-view is-open" id="gameBreakout" role="tabpanel" aria-labelledby="tabBreakout">
+        <div class="game-head">
           <h2 class="game-title">Brick Breaker</h2>
+          <div class="game-hud">
+            <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="bbScore">0</span></div>
+            <div class="hud-item"><span class="hud-label">Best</span><span class="hud-value" id="bbBest">0</span></div>
+            <div class="hud-item"><span class="hud-label">Stage</span><span class="hud-value" id="bbStage">01</span></div>
+            <div class="hud-item is-lives"><span class="hud-label">Balls</span><span class="hud-value" id="bbBalls">3</span></div>
+          </div>
         </div>
-        <div class="game-hud">
-          <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="bbScore">0</span></div>
-          <div class="hud-item"><span class="hud-label">Best</span><span class="hud-value" id="bbBest">0</span></div>
-          <div class="hud-item"><span class="hud-label">Stage</span><span class="hud-value" id="bbStage">01</span></div>
-          <div class="hud-item is-lives"><span class="hud-label">Balls</span><span class="hud-value" id="bbBalls">3</span></div>
-        </div>
-      </div>
 
-      <div class="game-stage">
-        <div class="canvas-wrap" id="bbWrap">
-          <canvas id="bbCanvas" aria-label="벽돌깨기 게임 화면" role="img"></canvas>
-          <div class="game-overlay is-open" id="bbOverlay">
-            <div>
-              <p class="ov-kicker" id="bbOvKicker">Play · No. 01</p>
-              <h3 class="ov-title" id="bbOvTitle">Brick<br />Breaker</h3>
-              <p class="ov-note" id="bbOvNote">막대를 드래그해 공을 받아내세요.\n탭 또는 스페이스로 공을 띄웁니다.</p>
-              <button class="ov-btn" id="bbOvBtn" type="button">Start</button>
+        <div class="game-stage">
+          <div class="canvas-wrap" id="bbWrap">
+            <canvas id="bbCanvas" aria-label="벽돌깨기 게임 화면" role="img"></canvas>
+            <div class="game-overlay is-open" id="bbOverlay">
+              <div>
+                <p class="ov-kicker" id="bbOvKicker">Play · No. 01</p>
+                <h3 class="ov-title" id="bbOvTitle">Brick<br />Breaker</h3>
+                <p class="ov-note" id="bbOvNote">막대를 드래그해 공을 받아내세요.<br />탭 또는 스페이스로 공을 띄웁니다.</p>
+                <button class="ov-btn" id="bbOvBtn" type="button">Start</button>
+              </div>
             </div>
+            <div class="serve-hint" id="bbServeHint" hidden>Tap to launch</div>
           </div>
-          <div class="serve-hint" id="bbServeHint" hidden>Tap to launch</div>
-        </div>
-        <div class="game-underbar">
-          <div>
-            <button class="game-mini-btn" id="bbSoundBtn" type="button" aria-pressed="true">Sound on</button>
-            <button class="game-mini-btn" id="bbPauseBtn" type="button">Pause</button>
+          <div class="game-underbar">
+            <div>
+              <button class="game-mini-btn" id="bbSoundBtn" type="button" aria-pressed="true">Sound on</button>
+              <button class="game-mini-btn" id="bbPauseBtn" type="button">Pause</button>
+            </div>
+            <span class="game-hint">Drag · ← → · Space</span>
           </div>
-          <span class="game-hint">Drag · ← → · Space</span>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Game 02 · Picnic Run -->
-    <section class="game-view" id="gameRun" role="tabpanel" aria-labelledby="tabRun">
-      <div class="game-head">
-        <div>
-          <p class="kicker">Play · No. 02</p>
+      <!-- Game 02 · Picnic Run -->
+      <section class="game-view" id="gameRun" role="tabpanel" aria-labelledby="tabRun">
+        <div class="game-head">
           <h2 class="game-title">Picnic Run</h2>
+          <div class="game-hud">
+            <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="runScore">0</span></div>
+            <div class="hud-item"><span class="hud-label">Best</span><span class="hud-value" id="runBest">0</span></div>
+            <div class="hud-item"><span class="hud-label">Level</span><span class="hud-value" id="runLevel">01</span></div>
+          </div>
         </div>
-        <div class="game-hud">
-          <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="runScore">0</span></div>
-          <div class="hud-item"><span class="hud-label">Best</span><span class="hud-value" id="runBest">0</span></div>
-          <div class="hud-item"><span class="hud-label">Level</span><span class="hud-value" id="runLevel">01</span></div>
-        </div>
-      </div>
 
-      <div class="game-stage is-wide">
-        <div class="canvas-wrap" id="runWrap">
-          <canvas id="runCanvas" aria-label="달리기 게임 화면" role="img"></canvas>
-          <div class="game-overlay is-open" id="runOverlay">
-            <div>
-              <p class="ov-kicker" id="runOvKicker">Play · No. 02</p>
-              <h3 class="ov-title" id="runOvTitle">Picnic<br />Run</h3>
-              <p class="ov-note" id="runOvNote">돌은 뛰어넘고, 낮은 나뭇가지는 숙여서 지나가세요.\n스페이스 또는 화면 탭으로 점프.</p>
-              <button class="ov-btn" id="runOvBtn" type="button">Start</button>
+        <div class="game-stage is-wide">
+          <div class="canvas-wrap" id="runWrap">
+            <canvas id="runCanvas" aria-label="달리기 게임 화면" role="img"></canvas>
+            <div class="game-overlay is-open" id="runOverlay">
+              <div>
+                <p class="ov-kicker" id="runOvKicker">Play · No. 02</p>
+                <h3 class="ov-title" id="runOvTitle">Picnic<br />Run</h3>
+                <p class="ov-note" id="runOvNote">돌은 뛰어넘고, 낮은 나뭇가지는 숙여서 지나가세요.<br />스페이스 또는 화면 탭으로 점프.</p>
+                <button class="ov-btn" id="runOvBtn" type="button">Start</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="touch-pad">
-          <button class="touch-btn" id="runJumpBtn" type="button">Jump</button>
-          <button class="touch-btn" id="runDuckBtn" type="button">Duck</button>
-        </div>
-        <div class="game-underbar">
-          <div>
-            <button class="game-mini-btn" id="runSoundBtn" type="button" aria-pressed="true">Sound on</button>
-            <button class="game-mini-btn" id="runPauseBtn" type="button">Pause</button>
+          <div class="touch-pad">
+            <button class="touch-btn" id="runJumpBtn" type="button">Jump</button>
+            <button class="touch-btn" id="runDuckBtn" type="button">Duck</button>
           </div>
-          <span class="game-hint">Space · ↑ ↓ · Tap</span>
+          <div class="game-underbar">
+            <div>
+              <button class="game-mini-btn" id="runSoundBtn" type="button" aria-pressed="true">Sound on</button>
+              <button class="game-mini-btn" id="runPauseBtn" type="button">Pause</button>
+            </div>
+            <span class="game-hint">Space · ↑ ↓ · Tap</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="view" id="view-about" aria-labelledby="aboutTitle">
-    <div class="view-head">
-      <div>
-        <p class="kicker">About · 04</p>
-        <h1 class="view-title" id="aboutTitle">About</h1>
+  <section class="view view-about" id="view-about" aria-labelledby="aboutTitle">
+    <div class="shell">
+      <p class="eyebrow">04 — About</p>
+      <h1 class="about-statement" id="aboutTitle" data-path="site.aboutStatement">멀리 있는 가족에게도
+하루가 그대로 전해지면 좋겠습니다.</h1>
+      <div class="about-grid">
+        <p class="about-bio" data-path="site.aboutBio">계절이 바뀔 때마다 찍은 사진과, 그날의 짧은 메모를 모아 둡니다.
+잘 찍힌 사진보다 초점이 조금 나간 사진이 더 오래 남더군요.</p>
+        <ul class="about-list">
+          <li><span>Albums</span><span>바다 · 물 · 방 · 식탁 · 거리</span></li>
+          <li><span>Notes</span><span>사진에 담지 못한 문장</span></li>
+          <li><span>Play</span><span>같이 하려고 만든 게임 둘</span></li>
+        </ul>
       </div>
-    </div>
-    <div class="about-box">
-      <h3>Our Family Archive</h3>
-      <p class="about-bio">계절이 바뀔 때마다 찍은 사진과, 그날의 짧은 메모를 모아 두는 곳입니다.
-
-멀리 있는 가족에게도 하루가 그대로 전해지면 좋겠습니다.</p>
-      <div class="about-rule"></div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <span class="footer-mark">© <span id="footerYear">2026</span> Family Archive</span>
-  <span>Built with Pickle</span>
+  <div class="footer-inner">
+    <p class="footer-wordmark">Our<br />Family<br />Archive</p>
+    <div class="footer-links">
+      <button class="footer-link" type="button" data-view="albums">Albums</button>
+      <button class="footer-link" type="button" data-view="notes">Notes</button>
+      <button class="footer-link" type="button" data-view="play">Play</button>
+      <button class="footer-link" type="button" data-view="about">About</button>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© <span id="footerYear">2026</span> Family Archive · Seoul</span>
+    <span>Built with Pickle</span>
+  </div>
 </footer>
 
 <!-- Lightbox -->
@@ -219,12 +286,15 @@
 </div>
 
 <noscript>
-  <p style="max-width:640px;margin:24px auto;padding:0 20px;font-size:14px;color:#6f6a62;">
+  <p style="max-width:640px;margin:24px auto;padding:0 20px;font-size:14px;color:#5b5d5e;">
     이 페이지의 앨범과 게임은 자바스크립트로 움직입니다. 브라우저에서 자바스크립트를 켜 주세요.
   </p>
 </noscript>
 
-<script src="js/app.js"></script>
-<script src="js/games.js"></script>
+<script src="js/content.js?v=3"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/motion.js?v=4"></script>
+<script src="js/games.js?v=3"></script>
+<script src="js/edit.js?v=6"></script>
 </body>
 </html>

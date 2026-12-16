@@ -1,12 +1,15 @@
 /* ============================================================
    FAMILY ARCHIVE · app.js
-   Album grid, album detail, notes, view routing, lightbox.
-   Content lives in the two arrays below — edit text and image
-   paths there; the layout builds itself.
+   Renders every view from the content model in content.js:
+   hero, album grid, album detail, notes, routing, lightbox.
+   Text is editable in place (see edit.js) — every string carries
+   a data-path into the same model.
    ============================================================ */
 
 (function () {
   "use strict";
+
+  var C = window.FAContent;
 
   /* ---------- helpers ---------- */
 
@@ -19,129 +22,20 @@
       .replace(/'/g, "&#39;");
   }
 
-  function photo(src, cap, w, h) {
-    return { src: src, cap: cap, w: w, h: h };
+  function two(n) {
+    return (n < 10 ? "0" : "") + n;
   }
 
-  /* ---------- content ---------- */
+  function styleClass(style) {
+    if (!style) return "";
+    var size = (style.size || "M").toLowerCase();
+    var align = (style.align || "left").toLowerCase();
+    return " sz-" + size + " al-" + align;
+  }
 
-  var CATEGORIES = ["ALL", "WEEKEND", "TRAVEL", "HOME", "EVERYDAY"];
-
-  var ALBUMS = [
-    {
-      id: "weekend-walk",
-      cat: "WEEKEND",
-      title: "Weekend Walk · Seoul",
-      date: "2026 · Spring",
-      cover: "img/albums/weekend-walk/cover.jpg",
-      note:
-        "토요일 오후, 집에서 걸어 나와 동네를 한 바퀴.\n" +
-        "아이는 자전거를, 우리는 커피를 들고 천천히 걸었습니다.\n" +
-        "별일 없던 오후가 제일 오래 기억에 남습니다.",
-      photos: [
-        photo("img/albums/weekend-walk/p01.jpg", "01 · 골목의 오후", 1000, 1250),
-        photo("img/albums/weekend-walk/p02.jpg", "02 · 걷던 길", 1200, 800),
-        photo("img/albums/weekend-walk/p03.jpg", "03 · 자전거를 세워 둔 자리", 840, 1120),
-        photo("img/albums/weekend-walk/p04.jpg", "04 · 창가의 빛", 1000, 1000),
-        photo("img/albums/weekend-walk/p05.jpg", "05 · 해 지기 전", 1200, 800),
-        photo("img/albums/weekend-walk/p06.jpg", "06 · 돌아오는 길", 840, 1120)
-      ]
-    },
-    {
-      id: "winter-trip-fukuoka",
-      cat: "TRAVEL",
-      title: "Winter Trip · Fukuoka",
-      date: "2026 · Winter",
-      cover: "img/albums/winter-trip-fukuoka/cover.jpg",
-      note:
-        "셋이 처음으로 짐을 작게 꾸려 떠난 겨울 여행.\n" +
-        "아침 시장에서 뜨거운 국물을 먹고, 오후엔 공원을 걸었습니다.\n" +
-        "사진은 흔들렸지만 그날의 공기는 남아 있습니다.",
-      photos: [
-        photo("img/albums/winter-trip-fukuoka/p01.jpg", "01 · 도착한 아침", 1000, 1250),
-        photo("img/albums/winter-trip-fukuoka/p02.jpg", "02 · 시장 골목", 1200, 800),
-        photo("img/albums/winter-trip-fukuoka/p03.jpg", "03 · 창밖의 도시", 840, 1120),
-        photo("img/albums/winter-trip-fukuoka/p04.jpg", "04 · 공원의 나무", 1200, 800),
-        photo("img/albums/winter-trip-fukuoka/p05.jpg", "05 · 저녁 산책", 1000, 1000),
-        photo("img/albums/winter-trip-fukuoka/p06.jpg", "06 · 돌아가는 공항", 840, 1120)
-      ]
-    },
-    {
-      id: "sunday-kitchen",
-      cat: "HOME",
-      title: "Sunday Kitchen",
-      date: "2026 · Autumn",
-      cover: "img/albums/sunday-kitchen/cover.jpg",
-      note:
-        "일요일 오전은 늘 부엌에서 시작합니다.\n" +
-        "아이는 반죽을, 우리는 상을 차렸습니다.\n" +
-        "타이머가 울리기 전까지의 그 몇 분이 좋습니다.",
-      photos: [
-        photo("img/albums/sunday-kitchen/p01.jpg", "01 · 반죽", 1000, 1250),
-        photo("img/albums/sunday-kitchen/p02.jpg", "02 · 창가의 상", 1200, 800),
-        photo("img/albums/sunday-kitchen/p03.jpg", "03 · 기다리는 시간", 840, 1120),
-        photo("img/albums/sunday-kitchen/p04.jpg", "04 · 오후의 부엌", 1000, 1000),
-        photo("img/albums/sunday-kitchen/p05.jpg", "05 · 다 먹은 접시", 1200, 800)
-      ]
-    },
-    {
-      id: "first-snow",
-      cat: "EVERYDAY",
-      title: "First Snow · The Park",
-      date: "2026 · Winter",
-      cover: "img/albums/first-snow/cover.jpg",
-      note:
-        "첫눈이 와서 셋이 같은 옷을 꺼내 입었습니다.\n" +
-        "공원엔 발자국이 몇 개 없었고, 아이가 먼저 달려갔습니다.\n" +
-        "돌아오는 길에 손이 시려워 서로 잡았습니다.",
-      photos: [
-        photo("img/albums/first-snow/p01.jpg", "01 · 첫눈", 1000, 1250),
-        photo("img/albums/first-snow/p02.jpg", "02 · 공원 입구", 1200, 800),
-        photo("img/albums/first-snow/p03.jpg", "03 · 눈 위의 발자국", 840, 1120),
-        photo("img/albums/first-snow/p04.jpg", "04 · 나무 아래", 1000, 1000),
-        photo("img/albums/first-snow/p05.jpg", "05 · 집으로", 1200, 800)
-      ]
-    }
-  ];
-
-  var NOTES = [
-    {
-      date: "2026 · 12 · 06",
-      title: "첫눈이 온 날",
-      text: "아침에 창문을 열었더니 세상이 조금 조용해져 있었다. 아이가 장갑을 못 찾아서 셋이 10분을 뒤졌다. 결국 주머니에 있었다.",
-      tag: "EVERYDAY"
-    },
-    {
-      date: "2026 · 11 · 22",
-      title: "여행 가방 싸기",
-      text: "셋이 3박 4일을 가는데 가방은 하나로 끝냈다. 아이가 자기 양말을 세 켤레만 넣겠다고 우겼고, 그게 맞는 것 같았다.",
-      tag: "TRAVEL"
-    },
-    {
-      date: "2026 · 11 · 09",
-      title: "일요일의 부엌",
-      text: "반죽이 두 배로 부풀었다. 아이가 타이머를 3분마다 확인했다. 오븐 앞에서 셋이 같이 기다리는 시간이 제일 좋다.",
-      tag: "HOME"
-    },
-    {
-      date: "2026 · 10 · 18",
-      title: "걸어서 다녀온 오후",
-      text: "차를 두고 걸었다. 아무 계획 없이 나왔는데 4킬로미터를 걸었다. 아이가 마지막엔 업혀서 잠들었다.",
-      tag: "WEEKEND"
-    },
-    {
-      date: "2026 · 09 · 27",
-      title: "사진을 정리하며",
-      text: "몇 년치 사진을 폴더별로 옮겼다. 잘 찍힌 사진보다, 초점이 나간 사진들이 더 오래 보게 된다.",
-      tag: "ARCHIVE"
-    },
-    {
-      date: "2026 · 08 · 30",
-      title: "여름의 끝",
-      text: "수영장 물이 벌써 차가웠다. 아이는 끝까지 안 나오려고 했고, 우리는 그걸로 한 시간을 더 있었다.",
-      tag: "EVERYDAY"
-    }
-  ];
+  function path(parts) {
+    return parts.join(".");
+  }
 
   /* ---------- element refs ---------- */
 
@@ -153,6 +47,7 @@
     play: document.getElementById("view-play"),
     about: document.getElementById("view-about")
   };
+
   var albumGrid = document.getElementById("albumGrid");
   var albumFilters = document.getElementById("albumFilters");
   var albumEmpty = document.getElementById("albumEmpty");
@@ -162,6 +57,7 @@
   var detailTag = document.getElementById("detailTag");
   var detailTitle = document.getElementById("detailTitle");
   var detailNote = document.getElementById("detailNote");
+  var detailView = document.getElementById("view-detail");
 
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
@@ -170,46 +66,155 @@
   var currentFilter = "ALL";
   var currentPhotos = [];
   var lbIndex = 0;
+  var openedAlbum = null;
+
+  /* ---------- site copy ---------- */
+
+  function setText(selector, value) {
+    var el = document.querySelector(selector);
+    if (el) el.textContent = value;
+  }
+
+  function renderSite() {
+    var site = C.get().site;
+
+    setText("[data-path='site.brand']", site.brand);
+    setText("[data-path='site.topline']", site.topline);
+    setText("[data-path='site.locate']", site.locate);
+    setText("[data-path='site.tagline']", site.tagline);
+    setText("[data-path='site.albumsTitle']", site.albumsTitle);
+    setText("[data-path='site.albumsLede']", site.albumsLede);
+    setText("[data-path='site.notesTitle']", site.notesTitle);
+    setText("[data-path='site.notesLede']", site.notesLede);
+    setText("[data-path='site.playTitle']", site.playTitle);
+    setText("[data-path='site.playLede']", site.playLede);
+    setText("[data-path='site.aboutStatement']", site.aboutStatement);
+    setText("[data-path='site.aboutBio']", site.aboutBio);
+
+    var marqueeText = site.marquee;
+    Array.prototype.forEach.call(document.querySelectorAll(".marquee-item"), function (item) {
+      item.textContent = marqueeText + "\u00a0";
+    });
+
+    var heroEl = document.getElementById("hero");
+    if (heroEl) {
+      heroEl.className = "hero" + styleClass(site.hero);
+      heroEl.setAttribute("data-style-group", "site.hero");
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".section-title"), function (title) {
+      title.setAttribute("data-style-group", "site.section");
+      title.classList.remove("sz-s", "sz-m", "sz-l", "al-left", "al-center", "al-right");
+      var classes = styleClass(site.section).trim().split(" ");
+      classes.forEach(function (cls) {
+        if (cls) title.classList.add(cls);
+      });
+    });
+
+    var list = document.querySelector(".about-list");
+    if (list && site.aboutList) {
+      list.innerHTML = site.aboutList
+        .map(function (row) {
+          return "<li><span>" + esc(row[0]) + "</span><span>" + esc(row[1]) + "</span></li>";
+        })
+        .join("");
+    }
+
+    document.title = "Our Family Archive · Life, Travel, Days";
+  }
+
+  /* ---------- album filters ---------- */
+
+  function categories() {
+    var seen = ["ALL"];
+    C.get().albums.forEach(function (album) {
+      if (seen.indexOf(album.cat) === -1) seen.push(album.cat);
+    });
+    return seen;
+  }
+
+  function renderFilters() {
+    albumFilters.innerHTML = categories()
+      .map(function (cat) {
+        return (
+          '<button class="chip' +
+          (cat === currentFilter ? " is-active" : "") +
+          '" type="button" data-cat="' +
+          esc(cat) +
+          '" aria-pressed="' +
+          (cat === currentFilter ? "true" : "false") +
+          '">' +
+          esc(cat) +
+          "</button>"
+        );
+      })
+      .join("");
+  }
 
   /* ---------- album grid ---------- */
 
-  function renderFilters() {
-    albumFilters.innerHTML = CATEGORIES.map(function (cat) {
-      return '<button class="chip' + (cat === currentFilter ? " is-active" : "") +
-        '" type="button" data-cat="' + esc(cat) + '" aria-pressed="' +
-        (cat === currentFilter ? "true" : "false") + '">' + esc(cat) + "</button>";
-    }).join("");
-  }
-
   function renderGrid() {
-    var items = ALBUMS.filter(function (a) {
-      return currentFilter === "ALL" || a.cat === currentFilter;
-    });
+    var albums = C.get().albums;
+    var items = albums
+      .map(function (album, index) {
+        return { album: album, index: index };
+      })
+      .filter(function (item) {
+        return currentFilter === "ALL" || item.album.cat === currentFilter;
+      });
 
     albumEmpty.hidden = items.length > 0;
-    albumGrid.innerHTML = items.map(function (album) {
-      var meta = album.photos.length + " Photos";
-      return '' +
-        '<button class="album-card" type="button" data-id="' + esc(album.id) + '" ' +
-        'aria-label="' + esc(album.title) + " 앨범 열기\">" +
-          '<span class="album-thumb">' +
-            '<img src="' + esc(album.cover) + '" alt="' + esc(album.title) + '" loading="lazy" decoding="async" />' +
-            '<span class="album-cat">' + esc(album.cat) + "</span>" +
+
+    albumGrid.innerHTML = items
+      .map(function (item, position) {
+        var album = item.album;
+        var i = item.index;
+        var cover = album.cover || (album.photos[0] && album.photos[0].src) || "";
+        return (
+          '<button class="album-card reveal' +
+          styleClass(album) +
+          '" type="button" data-id="' +
+          esc(album.id) +
+          '" data-album="' +
+          i +
+          '" data-style-group="albums.' +
+          i +
+          '" aria-label="' +
+          esc(album.title) +
+          " 앨범 열기\">" +
+          '<span class="album-top">' +
+          '<span class="album-index">' +
+          two(position + 1) +
           "</span>" +
-          '<span class="album-title">' + esc(album.title) + "</span>" +
-          '<span class="album-meta">' + esc(album.date) + " · " + esc(meta) + "</span>" +
-        "</button>";
-    }).join("");
+          "<span>" +
+          '<span data-path="' + path(["albums", i, "date"]) + '">' + esc(album.date) + "</span>" +
+          " · " +
+          album.photos.length +
+          " Photos</span>" +
+          "</span>" +
+          '<span class="album-thumb">' +
+          '<img src="' + esc(cover) + '" alt="' + esc(album.title) + '" loading="lazy" decoding="async" />' +
+          '<span class="album-cat" data-path="' + path(["albums", i, "cat"]) + '">' + esc(album.cat) + "</span>" +
+          '<span class="album-open" aria-hidden="true">&nearr;</span>' +
+          "</span>" +
+          '<span class="album-title" data-path="' + path(["albums", i, "title"]) + '">' + esc(album.title) + "</span>" +
+          '<span class="album-meta">' + esc(album.cat) + " · " + esc(album.date) + "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
 
     Array.prototype.forEach.call(albumGrid.querySelectorAll(".album-card"), function (card) {
       card.addEventListener("click", function () {
+        if (document.body.classList.contains("is-editing")) return;
         go("album/" + card.getAttribute("data-id"));
       });
     });
+
+    if (window.FAMotion) window.FAMotion.reveal();
   }
 
   renderFilters();
-  renderGrid();
 
   albumFilters.addEventListener("click", function (event) {
     var chip = event.target.closest(".chip");
@@ -221,26 +226,41 @@
 
   /* ---------- album detail ---------- */
 
-  function renderDetail(album) {
+  function renderDetail(album, index) {
+    openedAlbum = album;
     detailTag.textContent =
       album.cat + " · " + album.date + " · " + album.photos.length + " Photos";
     detailTitle.textContent = album.title;
-    detailNote.textContent = album.note;
+    detailTitle.className = "detail-title" + styleClass(album);
+    detailTitle.setAttribute("data-path", path(["albums", index, "title"]));
+    detailTitle.setAttribute("data-style-group", path(["albums", index]));
+    detailTitle.setAttribute("data-album", String(index));
 
-    masonryGrid.innerHTML = album.photos.map(function (p, pos) {
-      return '' +
-        '<button class="masonry-item" type="button" data-pos="' + pos + '" ' +
-        'aria-label="' + esc(p.cap) + " 크게 보기\">" +
+    detailNote.textContent = album.note;
+    detailNote.setAttribute("data-path", path(["albums", index, "note"]));
+    detailNote.setAttribute("data-album", String(index));
+
+    masonryGrid.innerHTML = album.photos
+      .map(function (p, pos) {
+        return (
+          '<button class="masonry-item" type="button" data-pos="' + pos + '" data-album="' + index +
+          '" data-photo="' + pos + '" aria-label="' + esc(p.cap) + ' 크게 보기">' +
           '<img src="' + esc(p.src) + '" alt="' + esc(p.cap) + '" width="' + p.w + '" height="' + p.h +
           '" loading="lazy" decoding="async" />' +
-          '<span class="masonry-caption">' + esc(p.cap) + "</span>" +
-        "</button>";
-    }).join("");
+          '<span class="masonry-caption' + styleClass({ size: p.size || "M", align: "left" }) +
+          '" data-path="' + path(["albums", index, "photos", pos, "cap"]) +
+          '" data-style-group="' + path(["albums", index, "photos", pos]) + '">' + esc(p.cap) + "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
 
     currentPhotos = album.photos;
 
     Array.prototype.forEach.call(masonryGrid.querySelectorAll(".masonry-item"), function (el) {
-      el.addEventListener("click", function () {
+      el.addEventListener("click", function (event) {
+        if (document.body.classList.contains("is-editing")) return;
+        if (event.target.closest(".masonry-caption") && document.body.classList.contains("is-editing")) return;
         openLightbox(parseInt(el.getAttribute("data-pos"), 10));
       });
     });
@@ -249,20 +269,29 @@
   /* ---------- notes ---------- */
 
   function renderNotes() {
-    notesList.innerHTML = NOTES.map(function (note) {
-      return '' +
-        '<li class="note-item">' +
-          '<span class="note-date">' + esc(note.date) + "</span>" +
-          '<div class="note-body">' +
-            '<h2 class="note-title">' + esc(note.title) + "</h2>" +
-            '<p class="note-text">' + esc(note.text) + "</p>" +
-            '<span class="note-tag">' + esc(note.tag) + "</span>" +
-          "</div>" +
-        "</li>";
-    }).join("");
-  }
+    var notes = C.get().notes;
+    var site = C.get().site;
 
-  renderNotes();
+    notesList.innerHTML = notes
+      .map(function (note, i) {
+        return (
+          '<li class="note-item reveal">' +
+          '<div class="note-meta">' +
+          '<span class="note-date" data-path="' + path(["notes", i, "date"]) + '">' + esc(note.date) + "</span>" +
+          '<span class="note-tag" data-path="' + path(["notes", i, "tag"]) + '">' + esc(note.tag) + "</span>" +
+          "</div>" +
+          '<div class="note-body">' +
+          '<h2 class="note-title' + styleClass(site.notes) + '" data-path="' + path(["notes", i, "title"]) +
+          '" data-style-group="site.notes">' + esc(note.title) + "</h2>" +
+          '<p class="note-text" data-path="' + path(["notes", i, "text"]) + '">' + esc(note.text) + "</p>" +
+          "</div>" +
+          "</li>"
+        );
+      })
+      .join("");
+
+    if (window.FAMotion) window.FAMotion.reveal();
+  }
 
   /* ---------- view routing ---------- */
 
@@ -293,6 +322,10 @@
       }
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll(".mobile-link"), function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-view") === navKey);
+    });
+
     if (name !== "play" && GAME_API.leave) GAME_API.leave();
   }
 
@@ -300,37 +333,41 @@
     var route = parseHash();
 
     if (route.view === "detail") {
-      var album = null;
-      for (var i = 0; i < ALBUMS.length; i++) {
-        if (ALBUMS[i].id === route.id) { album = ALBUMS[i]; break; }
+      var albums = C.get().albums;
+      var index = -1;
+      for (var i = 0; i < albums.length; i++) {
+        if (albums[i].id === route.id) {
+          index = i;
+          break;
+        }
       }
-      if (!album) {
+      if (index === -1) {
         go("albums", true);
         return;
       }
-      renderDetail(album);
+      renderDetail(albums[index], index);
       setView("detail");
+      document.title = albums[index].title + " · Our Family Archive";
     } else {
       setView(route.view);
       if (route.view === "play" && GAME_API.enter) GAME_API.enter();
+      document.title = "Our Family Archive · Life, Travel, Days";
     }
 
-    document.title = route.view === "detail" && views.detail.classList.contains("is-open")
-      ? detailTitle.textContent + " · Our Family Archive"
-      : "Our Family Archive · Life, Travel, Days";
+    if (window.FAMotion) window.FAMotion.reveal();
   }
 
-  function go(path, replace) {
-    var target = "#/" + path;
-    if (location.hash === target) {
+  function go(target, replace) {
+    var hash = "#/" + target;
+    if (location.hash === hash) {
       render();
       return;
     }
     if (replace && history.replaceState) {
-      history.replaceState(null, "", target);
+      history.replaceState(null, "", hash);
       render();
     } else {
-      location.hash = target;
+      location.hash = hash;
     }
   }
 
@@ -340,13 +377,25 @@
     });
   });
 
-  document.getElementById("logoHome").addEventListener("click", function () {
+  Array.prototype.forEach.call(
+    document.querySelectorAll(".footer-link, .mobile-link"),
+    function (btn) {
+      btn.addEventListener("click", function () {
+        var view = btn.getAttribute("data-view");
+        if (!view) return;
+        go(view);
+      });
+    }
+  );
+
+  document.getElementById("logoHome").addEventListener("click", function (event) {
+    event.preventDefault();
     go("albums");
   });
 
   document.getElementById("backBtn").addEventListener("click", function () {
     go("albums");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   });
 
   window.addEventListener("hashchange", function () {
@@ -354,8 +403,7 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   });
 
-  render();
-  window.scrollTo(0, 0);
+  document.getElementById("footerYear").textContent = String(new Date().getFullYear());
 
   /* ---------- lightbox ---------- */
 
@@ -419,24 +467,30 @@
     }
   });
 
-  /* ---------- ticker / footer ---------- */
+  /* ---------- boot ---------- */
 
-  var ticker = document.getElementById("ticker");
-  try {
-    if (sessionStorage.getItem("fa.ticker") === "closed") ticker.hidden = true;
-  } catch (e) {}
+  function renderAll() {
+    renderSite();
+    renderFilters();
+    renderGrid();
+    renderNotes();
+    render();
+  }
 
-  document.getElementById("tickerClose").addEventListener("click", function () {
-    ticker.hidden = true;
-    try { sessionStorage.setItem("fa.ticker", "closed"); } catch (e) {}
-  });
-
-  document.getElementById("footerYear").textContent = String(new Date().getFullYear());
-
-  /* ---------- hand the game switcher its API ---------- */
+  renderAll();
+  window.scrollTo(0, 0);
 
   window.FamilyArchive = {
     registerGames: function (api) { GAME_API = api; },
-    currentView: function () { return parseHash().view; }
+    currentView: function () { return parseHash().view; },
+    openedAlbum: function () { return openedAlbum; }
+  };
+
+  window.FA = {
+    render: renderAll,
+    grid: function () { renderFilters(); renderGrid(); },
+    notes: renderNotes,
+    site: renderSite,
+    go: go
   };
 })();
