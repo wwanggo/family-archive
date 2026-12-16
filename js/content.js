@@ -13,10 +13,10 @@
       brand: "© Family Archive",
       topline: "Family archive · since 2026",
       locate: "Located in Seoul",
-      tagline: "Family · Travel · Everyday",
+      tagline: "FAMILY · TRAVEL · EVERYDAY",
       marquee: "Our Family Archive —",
       albumsTitle: "Albums",
-      albumsLede: "다섯 개의 방. 사진을 누르면 크게 볼 수 있습니다.",
+      albumsLede: "사진을 누르면 크게 볼수있습니다.",
       notesTitle: "Notes",
       notesLede: "사진에 담지 못한 문장들.",
       playTitle: "Play",
@@ -30,7 +30,7 @@
         ["Notes", "사진에 담지 못한 문장"],
         ["Play", "같이 하려고 만든 게임 둘"]
       ],
-      hero: { size: "M", align: "center" },
+      hero: { size: "L", align: "center" },
       section: { size: "M", align: "left" },
       notes: { size: "M", align: "left" }
     },
@@ -57,7 +57,7 @@
       {
         id: "water-sun",
         cat: "WATER & SUN",
-        title: "Water & Sun",
+        title: "Water & Swim",
         date: "2026 · Summer",
         cover: "img/albums/water-sun/p01.jpg",
         note:
