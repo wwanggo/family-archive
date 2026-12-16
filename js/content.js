@@ -43,8 +43,8 @@
         date: "2026 · Summer",
         cover: "img/albums/sea-horizon/p01.jpg",
         note:
-          "여름의 마지막 빛을 따라간 자리.\n" +
-          "바다는 늘 같은 곳에 있었고, 우리는 그 앞에서 조금씩 자랐습니다.",
+          "저무는 수평선에 잠시 눈을 기대면\n" +
+          "바다는 말없이 우리의 계절을 건넨다",
         size: "M",
         align: "left",
         photos: [
@@ -61,8 +61,8 @@
         date: "2026 · Summer",
         cover: "img/albums/water-sun/p01.jpg",
         note:
-          "수영복이 마르지 않는 하루.\n" +
-          "아이는 물에서, 어른은 그 웃음에서 힘을 뺐습니다.",
+          "물결이 웃음을 부수고 다시 빚는 오후\n" +
+          "젖은 발끝마다 여름의 햇살이 고인다",
         size: "M",
         align: "left",
         photos: [
@@ -78,8 +78,8 @@
         date: "2026 · Summer",
         cover: "img/albums/blue-rooms/p01.jpg",
         note:
-          "물빛이 만든 방들.\n" +
-          "수조 앞에서, 밤의 공원에서, 창가에서 — 하루가 푸르게 남았습니다.",
+          "푸른 물빛이 벽을 타고 번지는 방\n" +
+          "말을 아낀 자리에 밤과 바다가 머문다",
         size: "M",
         align: "left",
         photos: [
@@ -96,8 +96,8 @@
         date: "2026 · Autumn",
         cover: "img/albums/table-bowls/p01.jpg",
         note:
-          "여행의 기억은 대개 냄새와 온도로 남습니다.\n" +
-          "그릇 하나, 면 한 가닥에 그날의 공기가 묻어 있습니다.",
+          "김이 피어오르는 작은 그릇 앞에서\n" +
+          "우리는 같은 온도의 하루를 나누어 마신다",
         size: "M",
         align: "left",
         photos: [
@@ -114,8 +114,8 @@
         date: "2026 · Summer",
         cover: "img/albums/street-gallery/p01.jpg",
         note:
-          "모르는 골목을 걷고, 전시장에서 오래 서 있었습니다.\n" +
-          "걷는 동안의 대화가 제일 오래 남습니다.",
+          "낯선 골목 모퉁이마다 걸음을 늦추면\n" +
+          "바람이 먼저 들려주는 오늘의 풍경",
         size: "M",
         align: "left",
         photos: [
