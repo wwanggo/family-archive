@@ -336,6 +336,8 @@
   fileInput.type = "file";
   fileInput.accept = "image/*";
   fileInput.className = "edit-file";
+  fileInput.tabIndex = -1;
+  fileInput.setAttribute("aria-hidden", "true");
   document.body.appendChild(fileInput);
 
   var photoTarget = null;
