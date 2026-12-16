@@ -472,24 +472,27 @@
 
   fileInput.addEventListener("change", function () {
     var file = fileInput.files && fileInput.files[0];
-    if (!file || !photoTarget) return;
+    // keep the job: reading the file finishes later, after photoTarget is cleared
+    var job = photoTarget;
+    if (!file || !job) return;
+    photoTarget = null;
 
     readImage(file, function (dataUrl, w, h) {
       var content = C.get();
 
-      if (photoTarget.hero) {
+      if (job.hero) {
         content.site.heroImage = dataUrl;
         var heroImg = $("#heroPortrait img");
         if (heroImg) heroImg.src = dataUrl;
         toast("히어로 사진을 바꿨습니다 (이 브라우저에만 저장).");
-      } else if (photoTarget.add) {
-        var album = content.albums[photoTarget.album];
+      } else if (job.add) {
+        var album = content.albums[job.album];
         album.photos.push({
           src: dataUrl,
           cap: "새 사진",
           w: w,
           h: h,
-          date: defaultPhotoDate(photoTarget.album),
+          date: defaultPhotoDate(job.album),
           size: "M"
         });
         if (!album.cover) album.cover = dataUrl;
@@ -499,11 +502,11 @@
           window.FA.go("album/" + album.id);
         }
       } else {
-        var target = content.albums[photoTarget.album].photos[photoTarget.photo];
-        target.src = dataUrl;
-        target.w = w;
-        target.h = h;
-        var imgEl = $(".masonry-item[data-photo='" + photoTarget.photo + "'] img");
+        var photo = content.albums[job.album].photos[job.photo];
+        photo.src = dataUrl;
+        photo.w = w;
+        photo.h = h;
+        var imgEl = $(".masonry-item[data-photo='" + job.photo + "'] img");
         if (imgEl) {
           imgEl.src = dataUrl;
           imgEl.setAttribute("width", w);
@@ -513,7 +516,6 @@
       }
       persist();
     });
-    photoTarget = null;
   });
 
   /* ---------- reset / export ---------- */
